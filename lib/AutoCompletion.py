@@ -98,7 +98,7 @@ class BaseProvider(ABC):
 
 class GoogleProvider(BaseProvider):
 
-    BASE_URL = "http://clients1.google.com/complete/{endpoint}"
+    BASE_URL = "https://clients1.google.com/complete/{endpoint}"
     FOLDER = "Google"
 
     def __init__(self, *args, **kwargs):
@@ -106,7 +106,7 @@ class GoogleProvider(BaseProvider):
         self.youtube = kwargs.get("youtube", False)
 
     def build_url(self, query):
-        url = f"search?hl={self.language}&q={query}&json=t&client=serp"
+        url = f"search?hl={self.language}&q={query}&client=firefox"
         if self.youtube:
             url += "&ds=yt"
         return url
